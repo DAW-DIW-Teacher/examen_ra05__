@@ -67,6 +67,7 @@ features = [
 
 # [project.theme.font]
 # text = "Inter"
+
 # code = "Jetbrains Mono"
 
 [[project.theme.palette]]
