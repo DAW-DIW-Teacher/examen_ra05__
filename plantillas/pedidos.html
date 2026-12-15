@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Informe de pedidos</title>
+    <style>
+        @page {
+            size: a4 portrait;
+            @frame cabecera_pdf {
+                -pdf-frame-content: cabecera_pdf;
+                left: 20pt;
+                right: 20pt;
+                top: 20pt;
+                height: 80pt;
+            }
+            @frame contenido {
+                left: 20pt;
+                right: 20pt;
+                top: 110pt;
+                bottom: 40pt;
+            }
+            @frame pie_pdf {
+                -pdf-frame-content: pie_pdf;
+                left: 20pt;
+                right: 20pt;
+                bottom: 20pt;
+                height: 20pt;
+            }
+        }
+
+
+
+        body {
+            font-family: Helvetica, sans-serif;
+            font-size: 14px; }
+        table {
+            border: 1px solid #003f2d;
+            page-break-after: always;
+        }
+        h1 {
+            font-size: 18px;
+        }
+        th {
+            background: #003f2d;
+            color: white;
+            text-align: left;
+        }
+        td {
+            padding: 5px;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div id="cabecera_pdf">
+        <img src="./plantillas/recursos/logo.png" alt="Logo de la empresa" width="80">
+    </div>
+
+    {% for cliente, articulos in pedidos.items() %}
+    <h1>Informe de pedidos por el cliente {{ cliente|upper }}</h1>
+    <table >
+        <thead>
+            <tr><th>Fecha</th><th>Producto</th><th>Cantidad</th><th>Precio unitario</th></tr>
+        </thead>
+        <tbody>
+            {% for articulo in articulos %}
+            <tr>
+                <td>{{ articulo.sale_date }}</td>
+                <td>{{ articulo.product }}</td>
+                <td>{{ articulo.quantity }}</td>
+                <td>{{ articulo.unit_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endfor %}
+    <div id="pie_pdf">
+        <p style="text-align: right;">{{ fecha_actual }}</p>
+    </div>
+</body>
+</html>
